@@ -1,0 +1,9 @@
+**/src/
+**/pkg/
+packages/**/*.pkg.tar*
+*.key
+*.private
+*.gpg-backup
+*.rev
+.gnupg/
+__pycache__/
