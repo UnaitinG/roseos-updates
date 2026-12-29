@@ -1,0 +1,10 @@
+pkgname=roseos-update-channel
+pkgver=5.0
+pkgrel=1
+pkgdesc='Control de versión del canal de actualizaciones roseOS'
+arch=('any')
+license=('MIT')
+package() {
+    install -d "$pkgdir/usr/share/roseos-updates"
+    printf '%s\n' "$pkgver" > "$pkgdir/usr/share/roseos-updates/channel-version"
+}
