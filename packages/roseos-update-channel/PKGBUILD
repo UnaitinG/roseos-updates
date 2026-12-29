@@ -1,6 +1,6 @@
 pkgname=roseos-update-channel
 pkgver=5.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Control de versión del canal de actualizaciones roseOS'
 arch=('any')
 license=('MIT')

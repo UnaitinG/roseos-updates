@@ -58,7 +58,7 @@ for suffix in db db.sig files files.sig; do
     rm -f -- "$dir/roseos.$suffix"
     cp "$dir/$src" "$dir/roseos.$suffix"
 done
-rm -f -- "$dir"/roseos.{db,files}.tar.gz{,.sig,.old,.sig.old}
+rm -f -- "$dir"/roseos.{db,files}.tar.gz{,.sig,.old,.sig.old,.old.sig}
 cp keys/roseos-signing.asc "$stage/site/roseos-signing.asc"
 cp keys/fingerprint "$stage/site/fingerprint"
 touch "$stage/site/.nojekyll"
