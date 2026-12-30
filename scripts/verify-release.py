@@ -82,7 +82,7 @@ def verify(site, keys, must_reference=()):
             if p.name in {"roseos.db", "roseos.db.sig", "roseos.files", "roseos.files.sig"}:
                 continue
             require(p.is_file(), f"Directorio inesperado: {p}")
-            require(re.fullmatch(r"roseos-[a-zA-Z0-9+_.:~\-]+\.pkg\.tar\.zst(?:\.sig)?", p.name), f"Nombre inesperado: {p}")
+            require(re.fullmatch(r"(?:roseos-[a-z0-9+_.-]+|rose-browser|rose-ai)-[a-zA-Z0-9+_.:~]+-[0-9.]+-(?:x86_64|any)\.pkg\.tar\.zst(?:\.sig)?", p.name), f"Nombre inesperado: {p}")
             require(p.stat().st_size < 95_000_000, f"Archivo supera límite conservador GitHub: {p}")
             if p.name.endswith(".sig"):
                 require(p.with_suffix("").is_file(), f"Firma sin paquete: {p}")
@@ -99,7 +99,8 @@ def verify(site, keys, must_reference=()):
                 meta = fields(archive.extractfile(member).read())
                 name = one(meta, "NAME")
                 file = one(meta, "FILENAME")
-                require(re.fullmatch(r"roseos-[a-z0-9][a-z0-9+_.-]*", name), f"Paquete ajeno: {name}")
+                require(re.fullmatch(r"(?:roseos-[a-z0-9][a-z0-9+_.-]*|rose-browser|rose-ai)", name), f"Paquete ajeno: {name}")
+                require(file.rsplit("-", 3)[0] == name, f"Nombre incoherente: {file}")
                 require(name not in names, f"Duplicado: {name}")
                 require(file in package_files, f"Paquete no publicado: {file}")
                 require(one(meta, "ARCH") in ("any", "x86_64"), "Arquitectura incorrecta")

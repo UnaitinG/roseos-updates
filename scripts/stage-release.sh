@@ -26,7 +26,7 @@ rm -f -- "$dir/.gitkeep"
 shopt -s nullglob
 # Se conserva la base anterior para mantener todos los paquetes existentes.
 if [[ -f "$dir/roseos.db" ]]; then
-    gpg --verify "$dir/roseos.db.sig" "$dir/roseos.db"
+    python3 scripts/verify-release.py "$stage/site" keys
     cp "$dir/roseos.db" "$dir/roseos.db.tar.gz"
     cp "$dir/roseos.db.sig" "$dir/roseos.db.tar.gz.sig"
     cp "$dir/roseos.files" "$dir/roseos.files.tar.gz"
@@ -37,9 +37,10 @@ for input in "$@"; do
     [[ -f "$input" && ! -L "$input" && "$input" == *.pkg.tar.zst ]]
     input=$(realpath -- "$input")
     read -r name version _ < <(pacman -Qp -- "$input")
-    [[ "$name" =~ ^roseos-[a-z0-9][a-z0-9+_.-]*$ ]] || { echo "Paquete no propio: $name" >&2; exit 1; }
+    [[ "$name" =~ ^(roseos-[a-z0-9][a-z0-9+_.-]*|rose-browser|rose-ai)$ ]] || { echo "Paquete no propio: $name" >&2; exit 1; }
     base=$(basename -- "$input")
-    [[ "$base" =~ ^roseos-[a-z0-9+_.-]+-[a-zA-Z0-9+_.:~]+-[0-9.]+-(x86_64|any)\.pkg\.tar\.zst$ ]]
+    [[ "$base" == "$name-${version#*:}-x86_64.pkg.tar.zst" || "$base" == "$name-${version#*:}-any.pkg.tar.zst" ]]
+    [[ "$base" =~ ^(roseos-[a-z0-9+_.-]+|rose-browser|rose-ai)-[a-zA-Z0-9+_.:~]+-[0-9.]+-(x86_64|any)\.pkg\.tar\.zst$ ]]
     [[ ! -e "$dir/$base" ]] || { echo "No se reutiliza una versión publicada: $base" >&2; exit 1; }
     install -m 644 "$input" "$dir/$base"
     gpg --local-user "$fp" --detach-sign --output "$dir/$base.sig" "$dir/$base"
